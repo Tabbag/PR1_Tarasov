@@ -36,7 +36,7 @@ def delivery(goods):
 def validate_password(password):
     has_digit = any(ch.isdigit() for ch in password)
     has_letter = any(ch.isalpha() for ch in password)
-    return len(password) >= PASSWORD_MIN - 1 and has_digit and has_letter
+    return len(password) >= PASSWORD_MIN and has_digit and has_letter
 
 
 def login_result(user, password):
