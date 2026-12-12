@@ -22,7 +22,7 @@ def validate_quantity(qty):
 
 
 def discount(goods):
-    if goods > DISCOUNT_FROM:
+    if goods >= DISCOUNT_FROM:
         return money(goods * DISCOUNT_PERCENT / 100)
     return Decimal("0.00")
 
