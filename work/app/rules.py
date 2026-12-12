@@ -28,7 +28,7 @@ def discount(goods):
 
 
 def delivery(goods):
-    if goods > FREE_DELIVERY_FROM:
+    if goods >= FREE_DELIVERY_FROM:
         return Decimal("0.00")
     return DELIVERY_FEE
 
