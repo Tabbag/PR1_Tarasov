@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+/PR1_*.zip
+report/*.html
+report/repo.bundle

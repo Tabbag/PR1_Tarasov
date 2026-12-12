@@ -1,0 +1,53 @@
+name: pr1
+
+x-service: &service
+  build:
+    context: .
+    dockerfile: stand/Dockerfile
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  gateway:
+    <<: *service
+    command: python gateway.py
+    environment:
+      SERVICE: gateway
+      TZ: ${TZ}
+      STUDENT: ${STUDENT:?сначала выполните python lab.py init}
+      GROUP: ${GROUP}
+      VCODE: ${VCODE}
+    ports:
+      - "127.0.0.1:${PORT}:8000"
+    networks: [front, back]
+
+  api:
+    <<: *service
+    command: python api.py
+    environment:
+      SERVICE: api
+      TZ: ${TZ}
+      SEED: ${SEED}
+    volumes:
+      - ./work/app:/srv/work_app:ro
+    networks: [back]
+
+  storage:
+    <<: *service
+    command: python storage.py
+    environment:
+      SERVICE: storage
+      TZ: ${TZ}
+      SEED: ${SEED}
+    volumes:
+      - ./work/app:/srv/work_app:ro
+      - orders:/data
+    networks: [back]
+
+networks:
+  front:
+  back:
+    internal: true
+
+volumes:
+  orders:
