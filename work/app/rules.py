@@ -42,10 +42,10 @@ def validate_password(password):
 def login_result(user, password):
     if user is None:
         return 401, "неверный логин или пароль"
-    if user["password"] != password:
-        return 401, "неверный логин или пароль"
     if user["locked"]:
         return 403, "учётная запись заблокирована"
+    if user["password"] != password:
+        return 401, "неверный логин или пароль"
     return 200, "вход выполнен"
 
 
