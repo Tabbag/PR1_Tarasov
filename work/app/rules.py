@@ -18,7 +18,7 @@ def money(value):
 def validate_quantity(qty):
     if not isinstance(qty, int) or isinstance(qty, bool):
         return False
-    return 1 <= qty < QTY_MAX
+    return 1 <= qty <= QTY_MAX
 
 
 def discount(goods):
